@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PEPPOL and E-Invoicing Infographic</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/plotly.js@2.33.0/dist/plotly-latest.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .flow-step-arrow {
+            position: absolute;
+            top: 50%;
+            left: 100%;
+            transform: translateY(-50%);
+            width: 0;
+            height: 0;
+            border-top: 15px solid transparent;
+            border-bottom: 15px solid transparent;
+            border-left: 15px solid #06D6A0;
+        }
+        .chart-container {
+            position: relative;
+            height: 350px;
+            max-height: 400px;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-[#073B4C]">
+    
+    <!-- Color Palette: Energetic & Playful -->
+    
+    <!-- Narrative Plan:
+    1. Introduction: High-level overview of PEPPOL and e-invoicing.
+    2. Global Adoption: Donut chart for country distribution, a large number for total organizations.
+    3. Financial Impact: Horizontal bar chart for savings and fraud reduction.
+    4. Workflow: HTML/CSS flowchart for the 10-step process.
+    5. Key Concepts: Cards for Credit Note, Debit Note, Self-billing.
+    6. Conclusion: A final summary.
+    
+    Visualization Selection Guide:
+    - Countries using PEPPOL: Goal is to Compare & Inform. Chosen visualization is a Donut Chart (Chart.js) to show the proportion of European countries vs. others. Justification: excellent for part-to-whole relationships. No SVG.
+    - Global organizations: Goal is to Inform. Chosen visualization is a Single Big Number. Justification: effective for a single, impactful data point. No SVG.
+    - Financial impact (savings vs. fraud reduction): Goal is to Compare. Chosen visualization is a Horizontal Bar Chart (Chart.js). Justification: ideal for comparing two distinct financial metrics. No SVG.
+    - Invoice Generation Workflow: Goal is to Organize (process flow). Chosen visualization is a Flow Chart using structured HTML/CSS with Tailwind. Justification: best way to represent a linear process without using prohibited libraries like SVG or Mermaid JS.
+    - Key Concepts: Goal is to Organize. Chosen visualization is a set of cards using HTML/CSS. Justification: effective for presenting definitions concisely. No SVG.
+    -->
+    
+    <main class="container mx-auto p-4 md:p-8">
+        <header class="text-center my-12">
+            <h1 class="text-5xl md:text-6xl font-extrabold text-[#118AB2] leading-tight">The Digital Revolution of Invoicing</h1>
+            <p class="mt-4 text-xl md:text-2xl font-light max-w-3xl mx-auto">Exploring the transformative impact and core mechanics of e-Invoicing and the PEPPOL network.</p>
+        </header>
+
+        <section id="adoption" class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+            <div class="md:col-span-2">
+                <h2 class="text-4xl font-bold mb-4 text-[#FF6B6B]">Global Adoption & Reach</h2>
+                <p class="text-lg mb-6 max-w-4xl">The PEPPOL network is a foundational element in the global shift towards standardized e-invoicing. Its adoption is widespread across Europe and is steadily expanding to other continents, connecting millions of organizations.</p>
+            </div>
+            
+            <div class="bg-white rounded-xl shadow-lg p-6 flex flex-col items-center justify-center text-center">
+                <p class="text-2xl font-semibold mb-4 text-[#073B4C]">Registered Organizations</p>
+                <div class="text-7xl font-extrabold text-[#06D6A0]">1.4M+</div>
+                <p class="mt-4 text-lg text-gray-500">Entities from 98+ countries are registered to receive documents.</p>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <p class="text-2xl font-semibold mb-4 text-[#073B4C]">PEPPOL Country Distribution</p>
+                <div class="chart-container">
+                    <canvas id="countryDistributionChart"></canvas>
+                </div>
+                <p class="mt-4 text-sm text-gray-500">The majority of official PEPPOL member countries are located in Europe, reflecting the network's origins as a pan-European initiative.</p>
+            </div>
+        </section>
+
+        <section id="impact" class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+            <div class="md:col-span-2">
+                <h2 class="text-4xl font-bold mb-4 text-[#FFD166]">Financial Impact & Efficiency Gains</h2>
+                <p class="text-lg mb-6 max-w-4xl">Standardized e-invoicing delivers substantial quantitative benefits, from significant cost reductions and fraud prevention to improved operational efficiency across entire economies.</p>
+            </div>
+            
+            <div class="bg-white rounded-xl shadow-lg p-6 flex flex-col items-center justify-center text-center">
+                <p class="text-2xl font-semibold mb-4 text-[#073B4C]">Cost Reduction</p>
+                <div class="text-7xl font-extrabold text-[#118AB2]">~66%</div>
+                <p class="mt-4 text-lg text-gray-500">Processing cost reduction reported by the Australian Taxation Office.</p>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-lg p-6 flex flex-col items-center justify-center text-center">
+                <p class="text-2xl font-semibold mb-4 text-[#073B4C]">VAT Gap Reduction</p>
+                <div class="text-7xl font-extrabold text-[#FF6B6B]">~50%</div>
+                <p class="mt-4 text-lg text-gray-500">VAT fraud reduction seen in Latin America after implementing e-invoicing mandates.</p>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-lg p-6 md:col-span-2">
+                <p class="text-2xl font-semibold mb-4 text-[#073B4C]">Projected Annual Savings & Fraud Reduction</p>
+                <div class="chart-container">
+                    <canvas id="financialImpactChart"></canvas>
+                </div>
+                <p class="mt-4 text-sm text-gray-500">An EU-wide system is projected to save billions in administrative costs and prevent a substantial amount of VAT fraud.</p>
+            </div>
+        </section>
+
+        <section id="workflow" class="mb-12">
+            <h2 class="text-4xl font-bold mb-4 text-[#06D6A0] text-center">E-Invoicing Generation Workflow</h2>
+            <p class="text-lg mb-8 text-center max-w-4xl mx-auto">The process of e-invoicing involves a seamless, multi-step flow from a buyer's need to a seller's payment reconciliation. This structured approach minimizes manual intervention and errors.</p>
+            
+            <div class="relative bg-white rounded-xl shadow-lg p-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-y-12 md:gap-x-8">
+                    
+                    <div class="flex flex-col items-center text-center relative">
+                        <div class="bg-[#FFD166] p-4 rounded-full text-white text-3xl font-bold">1</div>
+                        <h3 class="font-bold text-xl mt-4">Purchase Need Arises</h3>
+                        <p class="text-sm mt-2 text-gray-600">Buyer identifies a need and may raise a PR.</p>
+                        <div class="absolute w-full h-8 md:h-full md:w-8 left-1/2 md:left-full top-full md:top-1/2 transform -translate-x-1/2 md:translate-x-0 -translate-y-1/2 md:-translate-y-1/2 flex items-center justify-center">
+                            <span class="text-3xl text-[#06D6A0]">&#10145;</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-center text-center relative">
+                        <div class="bg-[#FF6B6B] p-4 rounded-full text-white text-3xl font-bold">2</div>
+                        <h3 class="font-bold text-xl mt-4">PO Creation</h3>
+                        <p class="text-sm mt-2 text-gray-600">Buyer creates and sends a Purchase Order.</p>
+                        <div class="absolute w-full h-8 md:h-full md:w-8 left-1/2 md:left-full top-full md:top-1/2 transform -translate-x-1/2 md:translate-x-0 -translate-y-1/2 md:-translate-y-1/2 flex items-center justify-center">
+                            <span class="text-3xl text-[#06D6A0]">&#10145;</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-center text-center relative">
+                        <div class="bg-[#118AB2] p-4 rounded-full text-white text-3xl font-bold">3</div>
+                        <h3 class="font-bold text-xl mt-4">Order Fulfillment</h3>
+                        <p class="text-sm mt-2 text-gray-600">Seller prepares and ships goods with GRN.</p>
+                        <div class="absolute w-full h-8 md:h-full md:w-8 left-1/2 md:left-full top-full md:top-1/2 transform -translate-x-1/2 md:translate-x-0 -translate-y-1/2 md:-translate-y-1/2 flex items-center justify-center">
+                            <span class="text-3xl text-[#06D6A0]">&#10145;</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-center text-center relative">
+                        <div class="bg-[#06D6A0] p-4 rounded-full text-white text-3xl font-bold">4</div>
+                        <h3 class="font-bold text-xl mt-4">Goods Received</h3>
+                        <p class="text-sm mt-2 text-gray-600">Buyer verifies goods against the PO.</p>
+                        <div class="absolute w-full h-8 md:h-full md:w-8 left-1/2 md:left-full top-full md:top-1/2 transform -translate-x-1/2 md:translate-x-0 -translate-y-1/2 md:-translate-y-1/2 flex items-center justify-center">
+                            <span class="text-3xl text-[#06D6A0]">&#10145;</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-center text-center relative">
+                        <div class="bg-[#073B4C] p-4 rounded-full text-white text-3xl font-bold">5</div>
+                        <h3 class="font-bold text-xl mt-4">Invoice Generation</h3>
+                        <p class="text-sm mt-2 text-gray-600">Seller creates and validates the digital invoice.</p>
+                        <div class="absolute w-full h-8 md:h-full md:w-8 left-1/2 md:left-full top-full md:top-1/2 transform -translate-x-1/2 md:translate-x-0 -translate-y-1/2 md:-translate-y-1/2 flex items-center justify-center">
+                            <span class="text-3xl text-[#06D6A0]">&#10145;</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-center text-center relative">
+                        <div class="bg-[#FFD166] p-4 rounded-full text-white text-3xl font-bold">6</div>
+                        <h3 class="font-bold text-xl mt-4">Invoice Sent</h3>
+                        <p class="text-sm mt-2 text-gray-600">Invoice transmitted via PEPPOL, Email, etc.</p>
+                        <div class="absolute w-full h-8 md:h-full md:w-8 left-1/2 md:left-full top-full md:top-1/2 transform -translate-x-1/2 md:translate-x-0 -translate-y-1/2 md:-translate-y-1/2 flex items-center justify-center">
+                            <span class="text-3xl text-[#06D6A0]">&#10145;</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-center text-center relative">
+                        <div class="bg-[#FF6B6B] p-4 rounded-full text-white text-3xl font-bold">7</div>
+                        <h3 class="font-bold text-xl mt-4">Invoice Validation</h3>
+                        <p class="text-sm mt-2 text-gray-600">Buyer reviews for PO match and accuracy.</p>
+                        <div class="absolute w-full h-8 md:h-full md:w-8 left-1/2 md:left-full top-full md:top-1/2 transform -translate-x-1/2 md:translate-x-0 -translate-y-1/2 md:-translate-y-1/2 flex items-center justify-center">
+                            <span class="text-3xl text-[#06D6A0]">&#10145;</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-center text-center relative">
+                        <div class="bg-[#118AB2] p-4 rounded-full text-white text-3xl font-bold">8</div>
+                        <h3 class="font-bold text-xl mt-4">Invoice Approval</h3>
+                        <p class="text-sm mt-2 text-gray-600">Accounts payable approves the invoice.</p>
+                        <div class="absolute w-full h-8 md:h-full md:w-8 left-1/2 md:left-full top-full md:top-1/2 transform -translate-x-1/2 md:translate-x-0 -translate-y-1/2 md:-translate-y-1/2 flex items-center justify-center">
+                            <span class="text-3xl text-[#06D6A0]">&#10145;</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-center text-center relative">
+                        <div class="bg-[#06D6A0] p-4 rounded-full text-white text-3xl font-bold">9</div>
+                        <h3 class="font-bold text-xl mt-4">Payment Processing</h3>
+                        <p class="text-sm mt-2 text-gray-600">Payment is made as per agreed terms.</p>
+                        <div class="absolute w-full h-8 md:h-full md:w-8 left-1/2 md:left-full top-full md:top-1/2 transform -translate-x-1/2 md:translate-x-0 -translate-y-1/2 md:-translate-y-1/2 flex items-center justify-center">
+                            <span class="text-3xl text-[#06D6A0]">&#10145;</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-center text-center relative">
+                        <div class="bg-[#073B4C] p-4 rounded-full text-white text-3xl font-bold">10</div>
+                        <h3 class="font-bold text-xl mt-4">Reconciliation</h3>
+                        <p class="text-sm mt-2 text-gray-600">Seller marks the invoice as “Paid.”</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="concepts" class="mb-12">
+            <h2 class="text-4xl font-bold mb-4 text-[#118AB2] text-center">Key Concepts</h2>
+            <p class="text-lg mb-8 text-center max-w-4xl mx-auto">Understanding these core terms is essential for navigating the e-invoicing landscape.</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-xl shadow-lg p-6 border-l-4 border-[#FFD166]">
+                    <h3 class="font-bold text-2xl mb-2">Credit Note</h3>
+                    <p class="text-sm text-gray-600">A document issued by a seller to a buyer to reduce the amount the buyer owes.</p>
+                </div>
+                <div class="bg-white rounded-xl shadow-lg p-6 border-l-4 border-[#FF6B6B]">
+                    <h3 class="font-bold text-2xl mb-2">Debit Note</h3>
+                    <p class="text-sm text-gray-600">A document sent by a buyer to a seller to request an increase in the amount payable.</p>
+                </div>
+                <div class="bg-white rounded-xl shadow-lg p-6 border-l-4 border-[#06D6A0]">
+                    <h3 class="font-bold text-2xl mb-2">Self-billing</h3>
+                    <p class="text-sm text-gray-600">When the buyer creates the invoice on behalf of the supplier, instead of the supplier issuing it.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            
+            function wrapLabel(label) {
+                const words = label.split(' ');
+                const lines = [];
+                let currentLine = words[0];
+
+                for (let i = 1; i < words.length; i++) {
+                    if ((currentLine + ' ' + words[i]).length <= 16) {
+                        currentLine += ' ' + words[i];
+                    } else {
+                        lines.push(currentLine);
+                        currentLine = words[i];
+                    }
+                }
+                lines.push(currentLine);
+                return lines;
+            }
+
+            const countryData = {
+                labels: ['European Countries', 'Asia-Pacific, Americas & Others'],
+                datasets: [{
+                    data: [29, 37 - 29],
+                    backgroundColor: ['#118AB2', '#FFD166'],
+                    hoverOffset: 4
+                }]
+            };
+
+            const countryDistributionCtx = document.getElementById('countryDistributionChart').getContext('2d');
+            new Chart(countryDistributionCtx, {
+                type: 'doughnut',
+                data: countryData,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                color: '#073B4C'
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                title: function(tooltipItems) {
+                                    const item = tooltipItems[0];
+                                    let label = item.chart.data.labels[item.dataIndex];
+                                    if (Array.isArray(label)) {
+                                        return label.join(' ');
+                                    } else {
+                                        return label;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            const financialData = {
+                labels: [wrapLabel('EU Administrative Cost Savings'), wrapLabel('EU VAT Fraud Reduction Potential')],
+                datasets: [{
+                    label: 'Billions of Euros (€)',
+                    data: [4.1, 11],
+                    backgroundColor: ['#06D6A0', '#FF6B6B'],
+                    borderColor: ['#06D6A0', '#FF6B6B'],
+                    borderWidth: 1
+                }]
+            };
+
+            const financialImpactCtx = document.getElementById('financialImpactChart').getContext('2d');
+            new Chart(financialImpactCtx, {
+                type: 'bar',
+                data: financialData,
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Billions of Euros (€)',
+                                color: '#073B4C'
+                            }
+                        },
+                        y: {
+                            ticks: {
+                                color: '#073B4C'
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                title: function(tooltipItems) {
+                                    const item = tooltipItems[0];
+                                    let label = item.chart.data.labels[item.dataIndex];
+                                    if (Array.isArray(label)) {
+                                        return label.join(' ');
+                                    } else {
+                                        return label;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
